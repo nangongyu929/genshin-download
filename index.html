@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>下載原神</title>
+</head>
+<body>
+  <p>正在開始下載原神。若沒有自動開始，請點此：<a id="fallback" href="https://genshin.hoyoverse.com/zh-tw/home">前往下載</a></p>
+
+  <script>
+    // 官方下載端點，會自動轉址到當前版本的安裝檔，不需要手動更新
+    const PC_EXE_URL = "https://sg-public-api.hoyoverse.com/event/download_porter/link/ys_global/genshinimpactpc/default";
+    const IOS_STORE_URL = "https://apps.apple.com/tw/app/id1517783697";
+    const ANDROID_STORE_URL = "https://play.google.com/store/apps/details?id=com.miHoYo.GenshinImpact";
+    const OFFICIAL_PAGE = "https://genshin.hoyoverse.com/zh-tw/home";
+
+    const ua = navigator.userAgent || "";
+    // iPadOS 的 Safari 預設會自稱是 Mac，要靠觸控點數分辨
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+      (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+    let target = OFFICIAL_PAGE;
+    if (/Windows/i.test(ua)) {
+      target = PC_EXE_URL;
+    } else if (isIOS) {
+      target = IOS_STORE_URL;
+    } else if (/Android/i.test(ua)) {
+      target = ANDROID_STORE_URL;
+    }
+
+    document.getElementById("fallback").href = target;
+    window.location.replace(target);
+  </script>
+</body>
+</html>
